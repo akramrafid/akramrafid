@@ -7,7 +7,7 @@
 // To change names, projects, links or the stack, edit bento/config.json.
 // GitHub Actions runs this every night (.github/workflows/bento.yml).
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -660,6 +660,11 @@ tile("stack", stack);
 config.projects.forEach((p, i) => tile(`project-${p.id}`, (m) => project(m, p, i % 2)));
 tile("portfolio", portfolio);
 config.links.forEach((l, i) => tile(`link-${l.id}`, (m) => social(m, l, i)));
+
+// Clear out tiles for anything that has been removed from the config.
+for (const file of readdirSync(assets)) {
+  if (file.endsWith(".svg") && !tiles.has(file.replace(/(-m)?\.svg$/, ""))) rmSync(join(assets, file));
+}
 
 // The README between the two bento markers is rewritten; everything outside them is left alone.
 const img = (name, size, href) =>

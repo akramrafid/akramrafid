@@ -10,8 +10,8 @@
 
   "now": {
     "label": "Now shipping",
-    "title": "StudyHub",
-    "url": "https://github.com/akramrafid/StudyHub"
+    "title": "CarbonOS",
+    "url": "https://github.com/akramrafid/CarbonOS"
   },
 
   "stack": [
@@ -41,13 +41,13 @@
       "url": "https://github.com/akramrafid/StudyHub"
     },
     {
-      "id": "flutter-apps",
-      "type": "Mobile",
-      "title": "Flutter Apps",
-      "about": "Cross-platform Android & iOS apps",
-      "stack": "Flutter, Dart",
+      "id": "alumni-connect",
+      "type": "Flutter app",
+      "title": "Alumni Connect",
+      "about": "Mentorship app for East Delta University",
+      "stack": "Flutter, Firebase",
       "color": "lavender",
-      "url": "https://github.com/akramrafid/Dart-Programming"
+      "url": "https://github.com/akramrafid/EDU_Alumni_Connect-"
     },
     {
       "id": "cpu-scheduling",
@@ -70,7 +70,7 @@
   ],
 
   "links": [
-    { "id": "linkedin", "label": "LinkedIn", "short": "in", "handle": "akram-rafid-rahat", "url": "https://linkedin.com/in/akram-rafid-rahat" },
+    { "id": "linkedin", "label": "LinkedIn", "short": "in", "handle": "akram-rafid", "url": "https://bd.linkedin.com/in/akram-rafid" },
     { "id": "twitter", "label": "Twitter", "short": "X", "handle": "@akramrafidraha", "url": "https://twitter.com/akramrafidraha" },
     { "id": "instagram", "label": "Instagram", "short": "ig", "handle": "@akram_rafid_", "url": "https://instagram.com/akram_rafid_" },
     { "id": "facebook", "label": "Facebook", "short": "fb", "handle": "akramrafidrahat", "url": "https://facebook.com/akramrafidrahat" }
