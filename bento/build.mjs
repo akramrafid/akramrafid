@@ -51,6 +51,7 @@ async function fetchStats(token) {
       repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
         totalCount
         nodes {
+          name
           stargazerCount
           languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name } } }
         }
@@ -70,10 +71,6 @@ async function fetchStats(token) {
   const calendar = contributionsCollection.contributionCalendar;
   const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
 
-  const sizes = {};
-  for (const repo of repositories.nodes) {
-    for (const { size, node } of repo.languages.edges) sizes[node.name] = (sizes[node.name] ?? 0) + size;
-  }
   return {
     total: calendar.totalContributions,
     days: calendar.weeks.flatMap((w) =>
@@ -81,7 +78,7 @@ async function fetchStats(token) {
     ),
     stars: repositories.nodes.reduce((sum, repo) => sum + repo.stargazerCount, 0),
     repos: repositories.totalCount,
-    languages: Object.entries(sizes).sort((a, b) => b[1] - a[1]),
+    languages: repositories.nodes.map((repo) => [repo.name, repo.languages.edges.map(({ size, node }) => [node.name, size])]),
     avatar: await fetchAvatar(avatarUrl),
   };
 }
@@ -115,9 +112,8 @@ function summarise({ total, days, stars, repos, languages, avatar }) {
   const best = year.reduce((a, b) => (b.count > a.count ? b : a));
   const name = (d, opts) => d.toLocaleDateString("en-US", { timeZone: "UTC", ...opts });
 
-  const shown = languages.filter(([lang]) => !config.hideLanguages.includes(lang));
-  const bytes = shown.reduce((sum, [, size]) => sum + size, 0) || 1;
-  const top = shown.slice(0, 5).map(([lang, size], i) => ({ lang, share: size / bytes, color: LANGUAGE_COLORS[i] }));
+  const ranked = Object.entries(languageShares(languages)).sort((a, b) => b[1] - a[1]);
+  const top = ranked.slice(0, 5).map(([lang, share], i) => ({ lang, share, color: LANGUAGE_COLORS[i] }));
   const rest = 1 - top.reduce((sum, l) => sum + l.share, 0);
   if (top.length && rest >= 0.005) top.push({ lang: "Other", share: rest, color: "#5A5A56" });
 
@@ -128,6 +124,26 @@ function summarise({ total, days, stars, repos, languages, avatar }) {
     bestDay: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][weekdays.indexOf(Math.max(...weekdays))],
     languages: top,
   };
+}
+
+// Every repo counts equally. Going by raw bytes, one repo with bundled libraries drowns out all the others.
+const FLUTTER_BOILERPLATE = new Set(["C++", "HTML"]);
+function languageShares(repos) {
+  const shares = {};
+  let counted = 0;
+  for (const [, langs] of repos) {
+    const isFlutter = langs.some(([lang]) => lang === "Dart");
+    const kept = langs.filter(([lang]) => !config.hideLanguages.includes(lang) && !(isFlutter && FLUTTER_BOILERPLATE.has(lang)));
+    const bytes = kept.reduce((sum, [, size]) => sum + size, 0);
+    if (!bytes) continue;
+    counted += 1;
+    for (const [lang, size] of kept) {
+      const name = config.countAs[lang] ?? lang;
+      shares[name] = (shares[name] ?? 0) + size / bytes;
+    }
+  }
+  for (const lang in shares) shares[lang] /= counted;
+  return shares;
 }
 
 // ---------------------------------------------------------------- drawing
@@ -401,16 +417,19 @@ function stats(m, s) {
   const items = s.languages.map((l) => ({ ...l, text: `${l.lang} ${Math.max(1, Math.round(l.share * 100))}%` }));
   const type = m ? 12.5 : 15.5;
   const sw = type * 0.86;
+  const itemW = (item) => sw + type * 0.55 + width("m", item.text, type);
+  const spare = (inner - items.reduce((sum, item) => sum + itemW(item), 0)) / Math.max(items.length - 1, 1);
+  const between = spare >= type * 0.9 ? Math.min(spare, type * 1.7) : type * 1.3;
   const rows = [[]];
   let lx = 0;
   for (const item of items) {
-    const w = sw + type * 0.55 + width("m", item.text, type);
-    if (lx && lx + w > inner) {
+    const w = itemW(item);
+    if (lx && lx + w > inner + 0.5) {
       rows.push([]);
       lx = 0;
     }
     rows.at(-1).push({ ...item, x: lx });
-    lx += w + type * 1.2;
+    lx += w + between;
   }
   const line = type * 1.85;
   const lh = barY - ly + barH + type * 2.3 + (rows.length - 1) * line + (m ? 20 : 32) - type * 0.5;

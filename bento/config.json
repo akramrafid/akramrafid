@@ -76,5 +76,6 @@
     { "id": "facebook", "label": "Facebook", "short": "fb", "handle": "akramrafidrahat", "url": "https://facebook.com/akramrafidrahat" }
   ],
 
-  "hideLanguages": ["Jupyter Notebook", "CMake", "C", "Swift", "Objective-C", "Kotlin", "Ruby", "Makefile", "Shell", "Batchfile", "PowerShell", "Dockerfile", "PLpgSQL", "Mako", "Procfile"]
+  "countAs": { "Jupyter Notebook": "Python" },
+  "hideLanguages": ["CMake", "C", "Swift", "Objective-C", "Kotlin", "Ruby", "Makefile", "Shell", "Batchfile", "PowerShell", "Dockerfile", "PLpgSQL", "Mako", "Procfile"]
 }
