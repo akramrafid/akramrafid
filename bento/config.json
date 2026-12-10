@@ -1,0 +1,80 @@
+{
+  "login": "akramrafid",
+  "name": "Akram Rafid",
+  "role": "Web + Flutter developer, CS undergrad",
+  "tagline": "I build things that run in browsers & pockets.",
+  "status": "Open to work",
+  "location": "Bangladesh",
+  "showAvatar": true,
+  "portfolio": "https://akramrafidportfolio.vercel.app",
+
+  "now": {
+    "label": "Now shipping",
+    "title": "StudyHub",
+    "url": "https://github.com/akramrafid/StudyHub"
+  },
+
+  "stack": [
+    {
+      "title": "Web",
+      "note": "DB, API, UI, deployed",
+      "color": "paper",
+      "items": ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Tailwind"]
+    },
+    {
+      "title": "Mobile",
+      "note": "One codebase, Android + iOS",
+      "color": "cobalt",
+      "items": ["Flutter", "Dart", "Firebase", "Riverpod", "Android", "iOS"]
+    }
+  ],
+  "alsoUse": ["Python", "C++", "Git", "Docker", "VS Code", "Linux"],
+
+  "projects": [
+    {
+      "id": "studyhub",
+      "type": "Web",
+      "title": "StudyHub",
+      "about": "Academic platform: notes, progress, peers",
+      "stack": "TypeScript, React",
+      "color": "lime",
+      "url": "https://github.com/akramrafid/StudyHub"
+    },
+    {
+      "id": "flutter-apps",
+      "type": "Mobile",
+      "title": "Flutter Apps",
+      "about": "Cross-platform Android & iOS apps",
+      "stack": "Flutter, Dart",
+      "color": "lavender",
+      "url": "https://github.com/akramrafid/Dart-Programming"
+    },
+    {
+      "id": "cpu-scheduling",
+      "type": "Web",
+      "title": "CPU Scheduling",
+      "about": "OS scheduler visualizer + Gantt charts",
+      "stack": "TypeScript",
+      "color": "orange",
+      "url": "https://github.com/akramrafid/CPU-Scheduling"
+    },
+    {
+      "id": "python-dsa",
+      "type": "DSA",
+      "title": "Python DSA",
+      "about": "Interview-ready data structures & algos",
+      "stack": "Python",
+      "color": "pink",
+      "url": "https://github.com/akramrafid/Python-Programming"
+    }
+  ],
+
+  "links": [
+    { "id": "linkedin", "label": "LinkedIn", "short": "in", "handle": "akram-rafid-rahat", "url": "https://linkedin.com/in/akram-rafid-rahat" },
+    { "id": "twitter", "label": "Twitter", "short": "X", "handle": "@akramrafidraha", "url": "https://twitter.com/akramrafidraha" },
+    { "id": "instagram", "label": "Instagram", "short": "ig", "handle": "@akram_rafid_", "url": "https://instagram.com/akram_rafid_" },
+    { "id": "facebook", "label": "Facebook", "short": "fb", "handle": "akramrafidrahat", "url": "https://facebook.com/akramrafidrahat" }
+  ],
+
+  "hideLanguages": ["Jupyter Notebook", "CMake", "C", "Swift", "Objective-C", "Kotlin", "Ruby", "Makefile", "Shell", "Batchfile", "PowerShell", "Dockerfile", "PLpgSQL", "Mako", "Procfile"]
+}

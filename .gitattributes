@@ -1,0 +1,5 @@
+# Keep the generator out of GitHub's language stats, and generated tiles out of diffs.
+bento/** linguist-vendored
+assets/*.svg linguist-generated
+bento/glyphs.json linguist-generated
+bento/data.json linguist-generated
