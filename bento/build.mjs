@@ -220,22 +220,32 @@ class Canvas {
     this.text("m", str, x + pad + dotW, cy + size * 0.36, size, { fill: color });
     return w;
   }
-  /** Tags that wrap onto new lines. Returns the bottom edge. */
+  /** Tags that wrap onto new lines of similar length. Returns the bottom edge. */
   tags(list, x, y, max, size, opts) {
     const gap = size * 0.5;
     const h = size * 2.1;
-    let cx = x;
-    let cy = y + h / 2;
-    for (const item of list) {
-      const w = width("m", item, size) + size * 1.9;
-      if (cx > x && cx + w > x + max + 0.5) {
-        cx = x;
-        cy += h + gap;
+    const wrapTo = (limit) => {
+      const rows = [];
+      let used = Infinity;
+      for (const item of list) {
+        const w = width("m", item, size) + size * 1.9;
+        if (used + gap + w > limit + 0.5) {
+          rows.push([]);
+          used = -gap;
+        }
+        rows.at(-1).push(item);
+        used += gap + w;
       }
-      this.tag(item, cx, cy, size, opts);
-      cx += w + gap;
-    }
-    return cy + h / 2;
+      return rows;
+    };
+    let limit = max;
+    const count = wrapTo(max).length;
+    while (limit > max * 0.5 && wrapTo(limit - 4).length === count) limit -= 4;
+    wrapTo(limit).forEach((row, i) => {
+      let cx = x;
+      for (const item of row) cx += this.tag(item, cx, y + h / 2 + i * (h + gap), size, opts) + gap;
+    });
+    return y + count * (h + gap) - gap;
   }
   arrow(x, y, size, color, weight = 2.6) {
     const s = size / 2;
@@ -287,26 +297,27 @@ function hero(m, s) {
   const [W, G, H, R, P] = m ? [420, 10, 142, 28, 22] : [840, 14, 228, 40, 38];
   const c = new Canvas(W, H + G, `${config.name}, @${config.login}. ${config.role}, ${config.location}. ${config.status}. ${config.tagline}`);
 
-  // Portrait: the GitHub avatar, drawn over a monogram in case it cannot load.
-  c.tile(0, 0, H, H, "white", R);
-  const initials = config.name.split(" ").map((w) => w[0]).join("");
-  const size = fit("d", initials, H * 0.56, H * 0.36, -0.03);
-  c.text("d", initials, H / 2, H / 2 + size * 0.343, size, { anchor: "middle", track: -0.03 });
-  c.sparkle(H * 0.8, H * 0.24, H * 0.075, C.ink).sparkle(H * 0.2, H * 0.78, H * 0.05, C.ink);
-  const confetti = [
-    [0.2, 0.22, 24, C.pink], [0.5, 0.15, -18, C.cobalt], [0.82, 0.74, -40, C.orange],
-    [0.5, 0.85, 12, C.lavender], [0.12, 0.5, 80, C.lime], [0.9, 0.48, 70, C.lime],
-  ];
-  for (const [x, y, turn, color] of confetti) {
-    c.add(
-      `<rect x="${n(H * x - H * 0.035)}" y="${n(H * y - H * 0.012)}" width="${n(H * 0.07)}" height="${n(H * 0.024)}" rx="${n(H * 0.012)}" fill="${color}" transform="rotate(${turn} ${n(H * x)} ${n(H * y)})"/>`,
-    );
-  }
+  // Portrait: the GitHub avatar, or a monogram when there isn't one.
   if (config.showAvatar && s.avatar) {
     c.add(
       `<clipPath id="portrait"><rect width="${H}" height="${H}" rx="${R}"/></clipPath>`,
       `<image href="${s.avatar}" width="${H}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait)"/>`,
     );
+  } else {
+    c.tile(0, 0, H, H, "white", R);
+    const initials = config.name.split(" ").map((w) => w[0]).join("");
+    const size = fit("d", initials, H * 0.56, H * 0.36, -0.03);
+    c.text("d", initials, H / 2, H / 2 + size * 0.343, size, { anchor: "middle", track: -0.03 });
+    c.sparkle(H * 0.8, H * 0.24, H * 0.075, C.ink).sparkle(H * 0.2, H * 0.78, H * 0.05, C.ink);
+    const confetti = [
+      [0.2, 0.22, 24, C.pink], [0.5, 0.15, -18, C.cobalt], [0.82, 0.74, -40, C.orange],
+      [0.5, 0.85, 12, C.lavender], [0.12, 0.5, 80, C.lime], [0.9, 0.48, 70, C.lime],
+    ];
+    for (const [x, y, turn, color] of confetti) {
+      c.add(
+        `<rect x="${n(H * (x - 0.035))}" y="${n(H * (y - 0.012))}" width="${n(H * 0.07)}" height="${n(H * 0.024)}" rx="${n(H * 0.012)}" fill="${color}" transform="rotate(${turn} ${n(H * x)} ${n(H * y)})"/>`,
+      );
+    }
   }
 
   const x = H + G + P;

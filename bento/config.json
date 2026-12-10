@@ -17,7 +17,7 @@
   "stack": [
     {
       "title": "Web",
-      "note": "DB, API, UI, deployed",
+      "note": "End to end: DB, API, UI, deployed",
       "color": "paper",
       "items": ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Tailwind"]
     },
