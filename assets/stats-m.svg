@@ -45,10 +45,10 @@
 <g fill="#F5F4F0" transform="translate(18.6 363) scale(0.013 -0.013)"><use href="#m24"/><use href="#m1t" x="660"/><use href="#m26" x="1320"/><use href="#m1z" x="1980"/><use href="#m2d" x="2640"/><use href="#m1t" x="3300"/><use href="#m1z" x="3960"/><use href="#m1x" x="4620"/><use href="#m2b" x="5280"/></g>
 <g fill="#F5F4F0" transform="translate(315.7 363) scale(0.019 -0.019)"><use href="#d28"/><use href="#d3d" x="855"/><use href="#d38" x="1595"/><use href="#d2w" x="2130"/><use href="#d33" x="2908"/><use href="#d32" x="3708"/></g>
 <clipPath id="bar"><rect x="20" y="380" width="380" height="20" rx="7"/></clipPath><g class="along"><g clip-path="url(#bar)">
-<rect x="20" y="380" width="134.71" height="20" fill="#D4FF3E"/>
-<rect x="156.71" y="380" width="85.18" height="20" fill="#FF4FB2"/>
-<rect x="243.89" y="380" width="62.6" height="20" fill="#C9B3FF"/>
-<rect x="308.49" y="380" width="59.32" height="20" fill="#FF6A22"/>
+<rect x="20" y="380" width="134.68" height="20" fill="#D4FF3E"/>
+<rect x="156.68" y="380" width="85.18" height="20" fill="#FF4FB2"/>
+<rect x="243.86" y="380" width="62.6" height="20" fill="#C9B3FF"/>
+<rect x="308.46" y="380" width="59.35" height="20" fill="#FF6A22"/>
 <rect x="369.81" y="380" width="10.33" height="20" fill="#3644FF"/>
 <rect x="382.15" y="380" width="17.85" height="20" fill="#5A5A56"/>
 </g></g>
