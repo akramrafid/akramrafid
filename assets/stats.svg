@@ -57,12 +57,12 @@
 <g fill="#F5F4F0" transform="translate(31.84 560) scale(0.02 -0.02)"><use href="#m24"/><use href="#m1t" x="660"/><use href="#m26" x="1320"/><use href="#m1z" x="1980"/><use href="#m2d" x="2640"/><use href="#m1t" x="3300"/><use href="#m1z" x="3960"/><use href="#m1x" x="4620"/><use href="#m2b" x="5280"/></g>
 <g fill="#F5F4F0" transform="translate(659.58 560) scale(0.033 -0.033)"><use href="#d28"/><use href="#d3d" x="855"/><use href="#d38" x="1595"/><use href="#d2w" x="2130"/><use href="#d33" x="2908"/><use href="#d32" x="3708"/></g>
 <clipPath id="bar"><rect x="34" y="582" width="772" height="30" rx="10"/></clipPath><g class="along"><g clip-path="url(#bar)">
-<rect x="34" y="582" width="270.07" height="30" fill="#D4FF3E"/>
-<rect x="307.07" y="582" width="183.67" height="30" fill="#FF4FB2"/>
-<rect x="493.73" y="582" width="124.6" height="30" fill="#C9B3FF"/>
-<rect x="621.33" y="582" width="119.81" height="30" fill="#FF6A22"/>
-<rect x="744.14" y="582" width="24.97" height="30" fill="#3644FF"/>
-<rect x="772.11" y="582" width="33.89" height="30" fill="#5A5A56"/>
+<rect x="34" y="582" width="270.04" height="30" fill="#D4FF3E"/>
+<rect x="307.04" y="582" width="183.74" height="30" fill="#FF4FB2"/>
+<rect x="493.78" y="582" width="124.6" height="30" fill="#C9B3FF"/>
+<rect x="621.39" y="582" width="119.81" height="30" fill="#FF6A22"/>
+<rect x="744.19" y="582" width="24.93" height="30" fill="#3644FF"/>
+<rect x="772.12" y="582" width="33.88" height="30" fill="#5A5A56"/>
 </g></g>
 <rect x="34" y="630.23" width="13.33" height="13.33" rx="3.2" fill="#D4FF3E"/>
 <g fill="#F5F4F0" transform="translate(54.57 642.23) scale(0.0155 -0.0155)"><use href="#m28"/><use href="#m3d" x="600"/><use href="#m38" x="1200"/><use href="#m2w" x="1800"/><use href="#m33" x="2400"/><use href="#m32" x="3000"/><use href="#m1f" x="4200"/><use href="#m1h" x="4800"/><use href="#m11" x="5400"/></g>
