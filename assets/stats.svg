@@ -58,10 +58,10 @@
 <g fill="#F5F4F0" transform="translate(659.58 560) scale(0.033 -0.033)"><use href="#d28"/><use href="#d3d" x="855"/><use href="#d38" x="1595"/><use href="#d2w" x="2130"/><use href="#d33" x="2908"/><use href="#d32" x="3708"/></g>
 <clipPath id="bar"><rect x="34" y="582" width="772" height="30" rx="10"/></clipPath><g class="along"><g clip-path="url(#bar)">
 <rect x="34" y="582" width="269.48" height="30" fill="#D4FF3E"/>
-<rect x="306.48" y="582" width="185.18" height="30" fill="#FF4FB2"/>
-<rect x="494.67" y="582" width="124.6" height="30" fill="#C9B3FF"/>
-<rect x="622.27" y="582" width="119.77" height="30" fill="#FF6A22"/>
-<rect x="745.04" y="582" width="24.02" height="30" fill="#3644FF"/>
+<rect x="306.48" y="582" width="185.2" height="30" fill="#FF4FB2"/>
+<rect x="494.68" y="582" width="124.6" height="30" fill="#C9B3FF"/>
+<rect x="622.28" y="582" width="119.77" height="30" fill="#FF6A22"/>
+<rect x="745.05" y="582" width="24.01" height="30" fill="#3644FF"/>
 <rect x="772.06" y="582" width="33.94" height="30" fill="#5A5A56"/>
 </g></g>
 <rect x="34" y="630.23" width="13.33" height="13.33" rx="3.2" fill="#D4FF3E"/>
